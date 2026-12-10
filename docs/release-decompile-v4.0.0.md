@@ -22,7 +22,8 @@ closeout process in an existing mission does not revise its contract automatical
 - `references/technical-map.md` defines a self-sufficient address-oriented map maintained as
   matching `mapa_xxx.md` and `mapa_xxx.tsv` siblings. Records preserve bytes, decode,
   evidence, bounded semantics, reconstruction material, dependencies and unknowns.
-- `scripts/bootstrap_technical_map.py` prepares a map from a reviewed specification;
+- `scripts/bootstrap_technical_map.py` prepares a new map from a reviewed specification
+  and refuses to overwrite an existing map;
   `validate_technical_map.py` checks structural agreement of the pair; and
   `validate_wake_census.py` checks required wake artifacts and the bar. These scripts are
   exercised by their own tests.
@@ -52,7 +53,7 @@ decoding priority, is planned for Decompile 5.0 with VeriMission Control 8.6.
 ## Qualification and rollback
 
 Baseline before integration: 167/167 published Decompile tests and 35/35 local 0.4 tests
-passed on Windows. The integrated source passed 173 Decompile cases, 40 Renode cases and
+passed on Windows. The integrated source passed 174 Decompile cases, 40 Renode cases and
 25 identity cases (one pre-existing Windows symlink skip), plus synthetic scheduling,
 measurement and generic qualification pilots. Final extracted-archive results and asset
 hashes are recorded in the publication receipt. The prior `decompile-v3.0.0` tag remains for

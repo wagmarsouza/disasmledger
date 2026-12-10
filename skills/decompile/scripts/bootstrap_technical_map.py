@@ -216,6 +216,8 @@ def main() -> int:
     expected_ledger = args.output.resolve().with_suffix(".tsv")
     if ledger_path != expected_ledger:
         parser.error(f"ledger_tsv must be the output sibling '{expected_ledger}'")
+    if args.output.exists():
+        parser.error("bootstrap refuses to overwrite an existing technical map; use a new candidate path")
     text = render_map(args.spec.resolve())
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(text, encoding="utf-8", newline="\n")

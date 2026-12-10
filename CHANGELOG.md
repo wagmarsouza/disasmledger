@@ -7,7 +7,7 @@
 - Required wake memory and per-wake census with validated bars and explicit zero delta.
 - Address-oriented technical map maintained as a matching Markdown/TSV pair, with bootstrap
   and structural validators. Unknown ranges, retractions and reconstruction details remain visible.
-- Six focused integrated regression cases for the map, bootstrap and census contracts.
+- Seven focused integrated regression cases for the map, bootstrap and census contracts.
 
 ### Preserved and limits
 

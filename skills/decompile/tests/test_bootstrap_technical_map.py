@@ -1,6 +1,8 @@
 import importlib.util
 import json
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -19,6 +21,21 @@ def load_module():
 
 
 class BootstrapTechnicalMapTests(unittest.TestCase):
+    def test_bootstrap_refuses_to_overwrite_existing_map(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            spec = root / "spec.json"
+            output = root / "mapa.md"
+            spec.write_text(json.dumps({"ledger_tsv": "mapa.tsv"}), encoding="utf-8")
+            output.write_text("original map", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-B", str(SCRIPT), "--spec", str(spec), "--output", str(output)],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(0, result.returncode)
+            self.assertIn("refuses to overwrite", result.stderr)
+            self.assertEqual("original map", output.read_text(encoding="utf-8"))
+
     def test_map_is_address_oriented_and_embeds_bytes(self):
         module = load_module()
         with tempfile.TemporaryDirectory() as temp:
