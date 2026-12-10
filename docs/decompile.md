@@ -1,5 +1,8 @@
 # DisasmLedger Decompile
 
+Current release: [Decompile 4.0](release-decompile-v4.0.0.md), adding per-wake census
+and a validated Markdown/TSV technical map. The staged workflow below remains available.
+
 Decompile 3.0 orchestrates an evidence-bound reconstruction workflow with Binary Analysis Profile and Renode Bench. It routes identity, inventory, type modelling, transcription, compilation, matching, and differential testing to appropriate external tools. Legacy closure/presentation executables remain read-only. The generic qualification verifier adds fixed categories and target profiles;
 read the [generic guide](../skills/decompile/references/generic-qualification.md) and
 [3.0 release notes](release-decompile-v3.0.0.md). The compatible

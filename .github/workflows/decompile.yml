@@ -1,4 +1,4 @@
-name: Decompile 3.0 qualification
+name: Decompile qualification and wake closeout
 
 on:
   pull_request:

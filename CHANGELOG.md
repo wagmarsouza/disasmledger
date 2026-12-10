@@ -1,5 +1,21 @@
 # Changelog
 
+## Decompile 4.0.0 — 2026-12-10 (component tag decompile-v4.0.0)
+
+### Added
+
+- Required wake memory and per-wake census with validated bars and explicit zero delta.
+- Address-oriented technical map maintained as a matching Markdown/TSV pair, with bootstrap
+  and structural validators. Unknown ranges, retractions and reconstruction details remain visible.
+- Seven focused integrated regression cases for the map, bootstrap and census contracts.
+
+### Preserved and limits
+
+- Decompile 3.0 D-a..D-f qualification, category gates, existing scripts and both sibling skills.
+- The new artifacts report technical state and presentation. They do not decode firmware,
+  establish semantics, prove activity in a wake, schedule work or change mission authority.
+  Action-level anti-ceiling continuity is planned with VeriMission 8.6 and Decompile 5.0.
+
 ## Decompile 3.0.0 — 2026-11-12 (component tag decompile-v3.0.0)
 
 ### Added
