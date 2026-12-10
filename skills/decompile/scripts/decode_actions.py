@@ -43,6 +43,7 @@ def sha_file(path: Path) -> str:
 def inside(project: Path, value: str, *, exists: bool = True) -> Path:
     if not isinstance(value, str) or not value or Path(value).is_absolute() or '..' in Path(value).parts:
         raise DecodeError('path must be project-relative')
+    project = project.resolve(strict=True)
     path = (project / value).resolve(strict=exists)
     if not path.is_relative_to(project) or path.is_relative_to(project / '.harness'):
         raise DecodeError('path leaves the project or enters harness state')
