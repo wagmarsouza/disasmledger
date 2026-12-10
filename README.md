@@ -6,10 +6,17 @@
 
 Skills for traceable binary analysis and firmware test benches. The project contains three independent skills: `binary-analysis-profile` organises target identity, address maps, analysis units, and witnesses; `renode-bench` guides the creation of a Renode bench and the interpretation of program-counter traces; `decompile` orchestrates a staged, grade-gated reconstruction workflow over the other two and schedules work by call-graph closure. They can be used separately or together.
 
-**Current component release: [Decompile 3.0](docs/release-decompile-v3.0.0.md).**
+**Current component release: [Decompile 4.0](docs/release-decompile-v4.0.0.md).**
 The earlier repository-wide [2.3 preview](docs/release-v2.3.0-rc.1.md) remains available.
-Default-branch discovery includes Decompile 3.0; use `decompile-v3.0.0` for reproducibility.
+Default-branch discovery includes Decompile 4.0; use `decompile-v4.0.0` for reproducibility.
 Publishing does not install tools or migrate a project. See the release's actual test limits.
+
+## Decompile 4.0
+
+Adds a required per-wake memory and census, plus a validated Markdown/TSV technical map
+for address-level recovery. These artifacts expose unknowns and zero progress without
+confusing a bar with proof. [Release notes](docs/release-decompile-v4.0.0.md) describe the
+checks and their limits. The 3.0 D-a…D-f qualification gates remain available.
 
 ## Decompile 3.0
 
