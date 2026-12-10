@@ -1,12 +1,24 @@
 ---
 name: decompile
-description: "DisasmLedger Decompile 4.0: source-bound D-a..D-f qualification, staged reconstruction and call-graph scheduling, with per-wake census and a validated Markdown/TSV technical map. Use for evidence-bound binary disassembly, decompilation and reconstruction."
+description: "DisasmLedger Decompile 5.0: physical decode actions on pinned binary ranges, primary decode priority, technical prerequisites, source-bound D-a..D-f qualification and per-wake census. Use for evidence-bound disassembly, decompilation and reconstruction."
 metadata:
-  display-name: DisasmLedger Decompile 4.0
-  version: "4.0.0"
+  display-name: DisasmLedger Decompile 5.0
+  version: "5.0.0"
 ---
 
 # DisasmLedger Decompile
+
+## Physical decode actions — 5.0
+
+Read [the decode action contract](references/decode-actions.md) before creating an inventory or
+claiming that a wake advanced disassembly. `decode_actions.py` checks source identity and
+range bounds, performs real Capstone decoding on each ready range, and writes an immutable
+observation with bytes, instructions, backend version and uncovered bytes. If no range is
+ready, select a technical prerequisite such as an ISA mode probe or jump table inspection.
+These observations do not establish semantics or qualify a reconstructed function.
+The optional `wake` command integrates one action with VeriMission Control 8.6, when present;
+the skill remains usable without the harness. Install `requirements-verified.txt` for the
+Capstone decode backend. Existing 4.0 maps, censuses, qualification gates and commands remain.
 
 ## Wake closeout and technical map — 4.0
 
@@ -29,8 +41,8 @@ from a reviewed project specification, then [validate_technical_map.py](scripts/
 to check the pair. Use [validate_wake_census.py](scripts/validate_wake_census.py) to check the
 memory, census, map and bar before declaring a wake complete. The bootstrap does not decode
 bytes or infer semantics; the validators check structure and consistency within their scope.
-They do not certify technical truth, continuous execution or actual progress. The 5.0 plan
-addresses action-level wake continuity.
+They do not certify technical truth, continuous execution or actual progress. Use the 5.0
+decode observation and the harness run receipt when asserting executed wake progress.
 
 ## Generic qualification — 3.0
 

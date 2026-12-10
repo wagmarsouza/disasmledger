@@ -37,6 +37,8 @@ jobs:
         run: python -m pip freeze
       - name: Decompile regression suite
         run: python -B -m unittest discover -s skills/decompile/tests -v
+      - name: Validate Decompile 5.0 package
+        run: python -B tasks/package_decompile5.py
       - name: Renode Bench preserved suite
         run: python -B -m unittest discover -s skills/renode-bench/tests -v
       - name: Binary Analysis Profile preserved suite
